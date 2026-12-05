@@ -235,7 +235,7 @@ LELU_TENANT_ID=prod lelu policies list`}
               </thead>
               <tbody className="divide-y divide-zinc-100 dark:divide-white/5">
                 {[
-                  ["LELU_PLATFORM_URL", "http://localhost:9091", "Platform API URL"],
+                  ["LELU_PLATFORM_URL", "http://127.0.0.1:9091", "Platform API URL (loopback-only host port)"],
                   ["LELU_PLATFORM_API_KEY", "platform-dev-key", "Platform API key"],
                   ["LELU_TENANT_ID", "default", "Tenant ID for multi-tenant setups"],
                   ["LELU_AUDIT_LIMIT", "20", "Number of audit events to fetch"],

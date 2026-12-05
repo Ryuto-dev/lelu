@@ -166,6 +166,8 @@ LELU_SSO_GROUPS_CLAIM=groups                 # or "roles" for app roles
 LELU_SSO_GROUP_ROLES=lelu-admins:admin,lelu-reviewers:reviewer
 LELU_SSO_DEFAULT_ROLE=member                 # "none" refuses users in no mapped group
 LELU_SSO_ALLOWED_DOMAINS=acme.com            # emails this IdP is authoritative for
+LELU_SSO_TENANT=default                        # tenant for callers without a tenant claim
+LELU_SSO_TENANT_CLAIM=                         # claim containing the caller tenant (optional)
 LELU_SSO_JIT=true                            # create accounts on first sign-in
 LELU_SSO_REQUIRED=false                      # true: password, Google and GitHub sign-in
                                              # are refused for the allowed domains`}
@@ -374,7 +376,7 @@ LELU_SSO_REQUIRED=false                      # true: password, Google and GitHub
                 <span className="text-xs text-zinc-500 font-mono">.env</span>
               </div>
               <pre className="p-4 font-mono text-sm text-zinc-300 leading-loose overflow-x-auto">
-                {`# The HTTP header your proxy injects\nSSO_TRUSTED_HEADER=X-Forwarded-Email\n\n# Optional: restrict to a specific email domain\nSSO_TRUSTED_EMAIL_DOMAIN=yourcompany.com`}
+                {`# The HTTP header your proxy injects\nSSO_TRUSTED_HEADER=X-Forwarded-Email\n\n# Required: authenticate the proxy, or restrict its source addresses\n# The proxy sends this value in X-Lelu-Proxy-Secret.\nSSO_TRUSTED_PROXY_SECRET=generate-a-random-secret-at-least-16-chars\n# Alternative to the shared secret: comma-separated proxy IPs/CIDRs\n# SSO_TRUSTED_PROXY_CIDRS=10.0.0.0/8,192.0.2.10\n\n# Optional: restrict to a specific email domain\nSSO_TRUSTED_EMAIL_DOMAIN=yourcompany.com\n\n# Optional tenant for trusted-header callers\nLELU_SSO_TENANT=default`}
               </pre>
             </div>
             <div className="bg-zinc-900 dark:bg-black rounded-xl border border-zinc-800 dark:border-white/10 overflow-hidden">

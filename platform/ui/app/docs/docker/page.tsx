@@ -333,7 +333,7 @@ docker compose up -d`}
                 • <strong>Engine API:</strong> http://localhost:8083
               </div>
               <div>
-                • <strong>Platform API:</strong> http://localhost:9091
+                • <strong>Platform API:</strong> http://127.0.0.1:9091 (published on loopback only)
               </div>
               <div>
                 • <strong>MCP Server:</strong> http://localhost:3003 (send <code>Authorization: Bearer $MCP_AUTH_TOKEN</code>)
@@ -364,10 +364,12 @@ docker compose up -d`}
               <span className="text-xs text-zinc-500 font-mono">.env</span>
             </div>
             <pre className="p-4 font-mono text-sm text-zinc-300 overflow-x-auto">
-              {`# Required: Generate secure keys
+              {`# Required: Generate secure keys (use openssl rand -base64 32)
 JWT_SIGNING_KEY=your_jwt_signing_key_here
 API_KEY=your_api_key_here
 PLATFORM_API_KEY=your_platform_api_key_here
+# Single-tenant dashboards use this tenant when no SSO tenant claim is present.
+LELU_DASHBOARD_TENANT=default
 POSTGRES_PASSWORD=your_secure_postgres_password
 
 # Optional: Incident webhooks
